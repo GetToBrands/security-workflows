@@ -1,4 +1,4 @@
-# Shared security scan for every GetToBrands, GetToInbox and CircleVenue repo.
+# Shared security scan for every GetToBrands, GetToInbox.com and CircleVenue repo.
 # Same tools and versions as the ops box (gti-ops-sea-01). Free, no licenses.
 # Callers: jobs.security: uses: GetToBrands/security-workflows/.github/workflows/security-scan.yml@v1
 name: Security Scan
@@ -15,7 +15,7 @@ jobs:
     name: Secrets (Gitleaks)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
       - name: Install Gitleaks (checksum verified)
         env: { V: "${{ inputs.gitleaks-version }}" }
@@ -31,7 +31,7 @@ jobs:
     name: Dependencies and IaC (Trivy)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install Trivy (checksum verified)
         env: { V: "${{ inputs.trivy-version }}" }
         run: |
@@ -46,7 +46,9 @@ jobs:
     name: Code (Semgrep)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: pipx install "semgrep==${{ inputs.semgrep-version }}"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Semgrep
+        env: { V: "${{ inputs.semgrep-version }}" }
+        run: pipx install "semgrep==${V}"
       - name: Scan
         run: semgrep scan --config p/default --error --metrics off .
